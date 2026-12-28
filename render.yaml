@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: research-ai-studio
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && npm install --omit=dev
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: NODE_ENV
+        value: production
+      - key: RENDER_URL
+        value: https://llm-api-eo7h.onrender.com
+      - key: API_KEY
+        sync: false
+      - key: APP_USER
+        value: research
+      - key: APP_PASSWORD
+        sync: false
