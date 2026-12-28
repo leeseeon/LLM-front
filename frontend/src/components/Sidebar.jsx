@@ -1,73 +1,19 @@
-import {
-    BrainCircuit,
-    Plus,
-    MessageSquare,
-    Settings
-} from "lucide-react";
+import Icon from "./Icon.jsx";
 
-function Sidebar({
-    onNewChat,
-    onSettings,
-    messages
-}) {
-    return (
-        <aside className="sidebar">
-
-            <div className="logo">
-                <BrainCircuit size={28} />
-                <span>Research AI</span>
-            </div>
-
-            <button
-                className="new-chat"
-                onClick={onNewChat}
-            >
-                <Plus size={18} />
-                New Chat
-            </button>
-
-            <div className="sidebar-label">
-                CURRENT CHAT
-            </div>
-
-            <div className="nav-item active">
-                <MessageSquare size={18} />
-                <span>Chat</span>
-            </div>
-
-            <div className="chat-history">
-                {messages
-                    .filter(msg => msg.role === "user")
-                    .slice(-10)
-                    .map((msg, index) => (
-                        <div
-                            className="history-item"
-                            key={index}
-                            title={msg.content}
-                        >
-                            {msg.content}
-                        </div>
-                    ))}
-            </div>
-
-            <div className="sidebar-bottom">
-
-                <button
-                    className="nav-item"
-                    onClick={onSettings}
-                >
-                    <Settings size={18} />
-                    Settings
-                </button>
-
-                <div className="version">
-                    Research AI v1.0
-                </div>
-
-            </div>
-
-        </aside>
-    );
+export default function Sidebar({ onNewChat, onSettings, messages, loading }) {
+  return <aside className="sidebar">
+    <div className="logo"><span className="brand-mark"><Icon name="brain" size={23}/></span><div>Research AI<small>LAB WORKSPACE</small></div></div>
+    <button className="new-chat" onClick={onNewChat} disabled={loading}><Icon name="plus" size={18}/> 새 채팅</button>
+    <div className="sidebar-label">WORKSPACE</div>
+    <div className="nav-item active"><Icon name="chat" size={18}/> Chat</div>
+    <div className="sidebar-label history-label">현재 대화 · 질문 목록</div>
+    <div className="chat-history">
+      {messages.filter(m => m.role === "user").slice(-10).map(m => <div className="history-item" key={m.id} title={m.content}>{m.content}</div>)}
+      {!messages.length && <p className="muted">아직 질문이 없습니다.</p>}
+    </div>
+    <div className="sidebar-bottom">
+      <button className="nav-item" onClick={onSettings}><Icon name="settings" size={18}/> 모델 설정</button>
+      <div className="version">Research AI Studio · v1.0</div>
+    </div>
+  </aside>;
 }
-
-export default Sidebar;
